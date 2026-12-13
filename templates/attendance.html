@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Absensi Face Recognition{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card p-3">
+    <div class="cam-wrap mb-3"><video id="video" playsinline muted></video><canvas id="overlay"></canvas></div>
+    <div class="d-flex gap-2 align-items-center flex-wrap"><button id="camBtn" class="btn btn-primary"><i class="fa fa-video"></i> Aktifkan Kamera</button>
+    <div id="statusBox" class="alert alert-secondary mb-0 flex-grow-1">Klik tombol untuk memulai absensi.</div></div>
+  </div></div>
+  <div class="col-lg-4"><div class="card p-3 mb-3"><h6 class="fw-bold">Aturan Waktu</h6>
+    <p class="mb-1 small">Jam masuk: <b>{{ settings.jam_masuk }}</b></p><p class="mb-1 small">Batas terlambat: <b>{{ settings.batas_terlambat }}</b></p><p class="mb-0 small">Absensi ditutup: <b>{{ settings.jam_tutup }}</b></p></div>
+    <div class="card p-3"><h6 class="fw-bold">Absensi Sesi Ini</h6><ul id="logList" class="list-group list-group-flush small"></ul></div></div>
+</div>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/camera.js') }}"></script>{% endblock %}

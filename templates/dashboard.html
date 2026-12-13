@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  {% for lb,v,ic,col in [('Total Pengguna',s.total,'fa-users','#1d4ed8'),('Hadir Hari Ini',s.hadir+s.terlambat,'fa-user-check','#16a34a'),('Terlambat',s.terlambat,'fa-clock','#f59e0b'),('Tidak Hadir',s.tidak_hadir,'fa-user-xmark','#dc2626')] %}
+  <div class="col-6 col-xl-3"><div class="card p-3 stat"><div class="ico" style="background:{{ col }}"><i class="fa {{ ic }}"></i></div><div><h3>{{ v }}</h3><small>{{ lb }}</small></div></div></div>{% endfor %}
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-8"><div class="card p-3"><h6 class="fw-bold">Kehadiran 7 Hari Terakhir</h6><canvas id="c7" height="110"></canvas></div></div>
+  <div class="col-lg-4"><div class="card p-3"><h6 class="fw-bold">Status Hari Ini</h6><canvas id="cToday" height="200"></canvas></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card p-3"><h6 class="fw-bold">Kehadiran per Bulan</h6><canvas id="cMonth" height="150"></canvas></div></div>
+  <div class="col-lg-4"><div class="card p-3 h-100"><h6 class="fw-bold">Ringkasan</h6>
+    <p class="mb-1">Persentase hadir hari ini: <b>{{ s.persen }}%</b></p>
+    <div class="progress mb-3"><div class="progress-bar" style="width:{{ s.persen }}%"></div></div>
+    <p class="mb-1">Izin: <b>{{ s.izin }}</b></p><p class="mb-1">Sakit: <b>{{ s.sakit }}</b></p><p class="mb-0">Tepat waktu: <b>{{ s.hadir }}</b></p></div></div>
+  <div class="col-lg-3"><div class="card p-3 h-100"><h6 class="fw-bold">Aktivitas Terbaru</h6>
+    <ul class="list-unstyled mb-0 small">{% for r in s.recent %}<li class="mb-2"><b>{{ r.nama }}</b><br><span class="badge text-bg-{{ BADGE[r.status] }}">{{ r.status }}</span> <span class="text-muted">{{ r.tanggal }} {{ r.jam_masuk or '' }}</span></li>{% else %}<li class="text-muted">Belum ada aktivitas.</li>{% endfor %}</ul></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const ch={{ chart|tojson }}, s={{ {'h':s.hadir,'l':s.terlambat,'i':s.izin,'s':s.sakit,'t':s.tidak_hadir}|tojson }};
+new Chart(c7,{type:'line',data:{labels:ch.days,datasets:[{label:'Hadir',data:ch.hadir,borderColor:'#1d4ed8',backgroundColor:'#1d4ed822',fill:true,tension:.3},{label:'Terlambat',data:ch.telat,borderColor:'#f59e0b',tension:.3}]},options:{scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+new Chart(cToday,{type:'doughnut',data:{labels:['Hadir','Terlambat','Izin','Sakit','Tidak Hadir'],datasets:[{data:[s.h,s.l,s.i,s.s,s.t],backgroundColor:['#16a34a','#f59e0b','#0ea5e9','#1d4ed8','#dc2626']}]},options:{plugins:{legend:{position:'bottom'}}}});
+new Chart(cMonth,{type:'bar',data:{labels:ch.months,datasets:[{label:'Total kehadiran',data:ch.month_vals,backgroundColor:'#3b82f6'}]},options:{scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+</script>{% endblock %}

@@ -1,0 +1,21 @@
+:root{--blue:#1d4ed8;--blue-d:#1e3a8a;--bg:#f3f5f9;--gray:#64748b}
+body{background:var(--bg);font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1e293b}
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:linear-gradient(180deg,var(--blue-d),var(--blue));color:#fff;padding:1.25rem 1rem;display:flex;flex-direction:column;z-index:1040;transition:transform .25s}
+.sidebar .brand{font-weight:700;font-size:1.15rem;padding:.25rem .75rem 1.25rem}
+.sidebar a,.sidebar button.nav-btn{display:flex;align-items:center;gap:.75rem;color:#dbeafe;text-decoration:none;padding:.7rem .9rem;border-radius:.6rem;margin-bottom:.2rem;background:none;border:0;width:100%;text-align:left;font-size:.95rem}
+.sidebar a i,.sidebar button i{width:1.2rem;text-align:center}
+.sidebar a:hover,.sidebar button.nav-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.sidebar a.active{background:#fff;color:var(--blue);font-weight:600}
+.content{margin-left:260px;padding:1.5rem 2rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.card{border:0;border-radius:1rem;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.stat{display:flex;align-items:center;gap:1rem}
+.stat .ico{width:48px;height:48px;border-radius:.8rem;display:grid;place-items:center;font-size:1.2rem;color:#fff}
+.stat h3{margin:0;font-weight:700}.stat small{color:var(--gray)}
+.table thead th{background:#f8fafc;color:var(--gray);font-weight:600;font-size:.82rem;text-transform:uppercase;white-space:nowrap}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#e2e8f0}
+.cam-wrap{position:relative;background:#0f172a;border-radius:1rem;overflow:hidden;aspect-ratio:4/3}
+.cam-wrap video,.cam-wrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.login-bg{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue-d),#3b82f6);padding:1rem}
+.login-card{width:100%;max-width:400px}
+@media(max-width:991px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none}.content{margin-left:0;padding:1rem}}

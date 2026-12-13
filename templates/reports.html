@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Rekap Absensi{% endblock %}
+{% block content %}
+<div class="card p-3">
+  <form class="row g-2 mb-3">
+    <div class="col-md-3"><select name="periode" class="form-select">{% for p in ['harian','mingguan','bulanan'] %}<option value="{{ p }}" {{ 'selected' if p==period }}>Rekap {{ p|title }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><input type="date" name="tanggal" value="{{ ref }}" class="form-control"></div>
+    <div class="col-md-3"><select name="user_id" class="form-select"><option value="">Semua pengguna</option>{% for u in users %}<option value="{{ u.id }}" {{ 'selected' if u.id==uid }}>{{ u.nama }}</option>{% endfor %}</select></div>
+    <div class="col-md-3 d-flex gap-2"><button class="btn btn-primary"><i class="fa fa-magnifying-glass"></i> Tampilkan</button>
+      <a class="btn btn-outline-success" href="{{ url_for('reports_export', fmt='xlsx', **request.args) }}"><i class="fa fa-file-excel"></i></a>
+      <a class="btn btn-outline-danger" href="{{ url_for('reports_export', fmt='pdf', **request.args) }}"><i class="fa fa-file-pdf"></i></a></div></form>
+  <p class="text-muted">Periode: <b>{{ start }}</b> s/d <b>{{ end }}</b> · Hari kerja (Sen–Jum) sampai hari ini: <b>{{ wd }}</b></p>
+  <div class="table-responsive"><table class="table table-hover align-middle">
+    <thead><tr><th>Nama</th><th>No. Identitas</th><th>Jabatan</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Tidak Hadir</th><th>Total Hadir</th><th>% Hadir</th></tr></thead><tbody>
+    {% for r in rows %}<tr><td>{{ r.nama }}</td><td>{{ r.nomor }}</td><td>{{ r.jabatan }}</td><td>{{ r.hadir }}</td><td>{{ r.terlambat }}</td><td>{{ r.izin }}</td><td>{{ r.sakit }}</td><td>{{ r.tidak_hadir }}</td><td><b>{{ r.total_hadir }}</b></td>
+      <td style="min-width:120px"><div class="progress" style="height:18px"><div class="progress-bar" style="width:{{ r.persen }}%">{{ r.persen }}%</div></div></td></tr>
+    {% else %}<tr><td colspan="10" class="text-center text-muted py-4">Tidak ada data.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

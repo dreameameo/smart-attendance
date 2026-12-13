@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block title %}Data Kehadiran{% endblock %}
+{% block content %}
+<div class="card p-3">
+  <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+    <form class="row g-2 flex-grow-1 me-2">
+      <div class="col-md"><input name="q" value="{{ q }}" class="form-control" placeholder="Cari nama"></div>
+      <div class="col-md"><input type="date" name="tanggal" value="{{ tgl }}" class="form-control"></div>
+      <div class="col-md"><select name="status" class="form-select"><option value="">Semua status</option>{% for x in STATUSES %}<option {{ 'selected' if x==st }}>{{ x }}</option>{% endfor %}</select></div>
+      <div class="col-auto"><button class="btn btn-outline-primary"><i class="fa fa-filter"></i> Filter</button> <a href="{{ url_for('attendance_data') }}" class="btn btn-light">Reset</a></div></form>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#attModal"><i class="fa fa-plus"></i> Input Manual</button></div>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Nama</th><th>Tanggal</th><th>Jam Masuk</th><th>Status</th><th>Keterangan</th><th></th></tr></thead><tbody>
+    {% for r in rows %}<tr><td>{{ r.nama }}<br><small class="text-muted">{{ r.nomor_identitas }}</small></td><td>{{ r.tanggal }}</td><td>{{ r.jam_masuk or '-' }}</td>
+      <td><span class="badge text-bg-{{ BADGE[r.status] }}">{{ r.status }}</span></td><td>{{ r.keterangan or '' }}</td>
+      <td class="text-end"><form method="post" action="{{ url_for('attendance_delete', aid=r.id) }}" data-confirm="Hapus data ini?"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger"><i class="fa fa-trash"></i></button></form></td></tr>
+    {% else %}<tr><td colspan="6" class="text-center text-muted py-4">Tidak ada data.</td></tr>{% endfor %}</tbody></table></div></div>
+
+<div class="modal fade" id="attModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content" method="post" action="{{ url_for('attendance_save') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <div class="modal-header"><h5 class="modal-title">Input / Ubah Kehadiran</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <div class="mb-3"><label class="form-label">Pengguna</label><select name="user_id" class="form-select" required>{% for u in users %}<option value="{{ u.id }}">{{ u.nama }}</option>{% endfor %}</select></div>
+    <div class="row"><div class="col mb-3"><label class="form-label">Tanggal</label><input type="date" name="tanggal" value="{{ today }}" class="form-control" required></div>
+    <div class="col mb-3"><label class="form-label">Jam Masuk</label><input type="time" name="jam_masuk" class="form-control"></div></div>
+    <div class="mb-3"><label class="form-label">Status</label><select name="status" class="form-select">{% for x in STATUSES %}<option>{{ x }}</option>{% endfor %}</select></div>
+    <div class="mb-1"><label class="form-label">Keterangan</label><input name="keterangan" class="form-control" maxlength="200"></div>
+    <div class="form-text">Jika pengguna sudah punya data di tanggal itu, data akan diperbarui.</div>
+  </div><div class="modal-footer"><button class="btn btn-primary">Simpan</button></div></form></div></div>
+{% endblock %}
