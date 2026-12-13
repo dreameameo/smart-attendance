@@ -1,0 +1,32 @@
+# ---- Data sensitif ----
+database/*.db
+database/*.sqlite3
+database/secret.key
+*.key
+.env
+.env.*
+
+# ---- Foto pengguna ----
+static/uploads/*
+!static/uploads/.keep
+
+# ---- Virtual environment ----
+.env/
+venv/
+.venv/
+env/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
