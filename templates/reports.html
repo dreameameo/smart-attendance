@@ -1,5 +1,6 @@
 {% extends 'base.html' %}{% block title %}Rekap Absensi{% endblock %}
 {% block content %}
+<div class="mb-3"><div class="eyebrow">REPORT CENTER</div><h5 class="fw-bold mb-1">Rekapitulasi Absensi</h5><p class="text-muted small mb-0">Tinjau statistik berdasarkan periode dan ekspor laporan.</p></div>
 <div class="card p-3">
   <form class="row g-2 mb-3">
     <div class="col-md-3"><select name="periode" class="form-select">{% for p in ['harian','mingguan','bulanan'] %}<option value="{{ p }}" {{ 'selected' if p==period }}>Rekap {{ p|title }}</option>{% endfor %}</select></div>

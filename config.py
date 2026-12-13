@@ -2,7 +2,7 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "ganti-dengan-kunci-rahasia-acak-anda")
+SECRET_KEY = os.environ.get("SECRET_KEY", "wLgrfvWeeY4CqmjO6/NYQo0DODLGIC7x/rA2yspurEk=")
 
 DB_PATH = os.path.join(BASE_DIR, "database", "attendance.db")
 
@@ -14,7 +14,7 @@ ALLOWED_EXT = {"png", "jpg", "jpeg"}
 
 MAX_CONTENT_LENGTH = 5 * 1024 * 1024
 
-FACE_TOLERANCE = 0.5          # makin kecil makin ketat
+FACE_TOLERANCE = 0.5          # maksimal jarak euclidean untuk mengenali wajah (semakin kecil semakin ketat)
 
 STATUSES = ["Hadir", "Terlambat", "Izin", "Sakit", "Tidak Hadir"]
 

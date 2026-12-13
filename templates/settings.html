@@ -1,5 +1,6 @@
 {% extends 'base.html' %}{% block title %}Pengaturan{% endblock %}
 {% block content %}
+<div class="mb-3"><div class="eyebrow">PREFERENCES</div><h5 class="fw-bold mb-1">Pengaturan Sistem</h5><p class="text-muted small mb-0">Atur jadwal absensi dan keamanan akun administrator.</p></div>
 <div class="row g-3">
   <div class="col-lg-6"><form method="post" class="card p-3"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="waktu">
     <h6 class="fw-bold mb-3">Aturan Waktu Absensi</h6>
@@ -13,4 +14,4 @@
     <div class="mb-3"><label class="form-label">Password baru (min. 8 karakter)</label><input type="password" name="new" class="form-control" minlength="8" required></div>
     <div class="mb-3"><label class="form-label">Konfirmasi password baru</label><input type="password" name="confirm" class="form-control" required></div>
     <button class="btn btn-primary">Ganti Password</button></form></div>
-</div>{% endblock %}
+</div>{% endblock %} 
