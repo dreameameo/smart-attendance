@@ -1,8 +1,9 @@
-"""Integrasi OpenCV + library face_recognition (dlib). Data wajah dienkripsi (Fernet)."""
+# Integrasi OpenCV dan library face_recognition (dlib). Data wajah akan dienkripsi memakai Fernet.
 import base64
 import os
 import numpy as np
 import cv2
+import cryptography
 import face_recognition as fr
 from cryptography.fernet import Fernet
 import config
@@ -28,7 +29,7 @@ def bgr_from_dataurl(s):
     return bgr_from_bytes(base64.b64decode(s.split(",", 1)[1]))
 
 def encode_single(bgr):
-    """Return (encoding, jumlah_wajah). Encoding None jika wajah != 1."""
+    # Return (encoding, jumlah_wajah). Akan mengencod None jika wajah != 1.
     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
     locs = fr.face_locations(rgb)
     if len(locs) != 1:
